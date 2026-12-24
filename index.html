@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edwin & Sabrina</title>
+<meta name="claude:search" content="A minimal wedding website with the date, venue, a short schedule, travel notes, FAQ and an RSVP form. Guests RSVP on the page with a name for each person, and replies go to a Google Form. Pastel orange and white with little flowers and hearts, an elegant serif and spots for photos of the couple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+TC:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1f1712);--soft:light-dark(#ffeedf,#2b1f17);--ink:light-dark(#3d2c22,#fbeee4);--mute:light-dark(#8f7465,#c9ab98);--acc:light-dark(#e58a4e,#f5ab78);--line:light-dark(#f6dcc6,#4a3428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,"Noto Serif TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:500;line-height:1.05;margin:0 0 .3em}
+h2{font-size:clamp(36px,5vw,50px);text-align:center}
+.zh{font-family:"Noto Serif TC",serif;color:var(--mute);font-size:14px;letter-spacing:.3em;text-align:center;margin:0 0 36px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}section{padding:90px 0}
+a{color:var(--acc)}html{scroll-padding-top:64px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 34px;border-radius:999px;background:var(--ink);color:var(--bg);font:400 15px Jost,sans-serif;letter-spacing:.04em;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:center;gap:4px;overflow-x:auto;white-space:nowrap;height:56px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;font-size:15px;flex:none}
+nav a:hover{color:var(--acc)}
+</style>
+<nav><div class="wrap"><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#travel">Travel</a><a href="#us">Us</a><a href="#faq">FAQ</a><a href="#rsvp">RSVP</a></div></nav>
+
+<style>
+.hero{padding:50px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+.hero .txt{text-align:center}
+.hero .fl{width:min(300px,75vw);height:auto}
+.hero h1{font-size:clamp(50px,8vw,96px);margin:.1em 0 .1em}
+.hero h1 i{color:var(--acc)}
+.hero .date{font-size:clamp(17px,2.4vw,21px);letter-spacing:.2em;text-transform:uppercase;margin:0}
+.hero .place{color:var(--mute);margin:.2em 0 30px}
+.count{display:flex;justify-content:center;gap:30px;margin-top:36px;color:var(--mute);font-size:13px}
+.count b{display:block;font:500 34px "Cormorant Garamond",serif;color:var(--ink)}
+.ph{display:grid;place-items:center;align-content:center;gap:8px;background:var(--soft);border:1.5px dashed var(--line);color:var(--mute);font-size:14px;text-align:center;overflow:hidden}
+.ph svg{width:34px;height:34px;color:var(--acc)}
+.slot{position:relative}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.slot img.in{opacity:1}
+.slot.has{border-color:transparent}.slot.has>svg,.slot.has>.cap{visibility:hidden}
+.arch{border-radius:999px 999px 18px 18px;aspect-ratio:4/5;width:100%;max-width:400px;justify-self:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:300px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="fw"><g fill="#f7b98d"><circle cx="0" cy="-9" r="7"/><circle cx="8.6" cy="-2.8" r="7"/><circle cx="5.3" cy="7.3" r="7"/><circle cx="-5.3" cy="7.3" r="7"/><circle cx="-8.6" cy="-2.8" r="7"/></g><circle r="4.2" fill="#f08a4b"/></g>
+<g id="fw2"><g fill="#fcd8bd"><circle cx="0" cy="-7" r="5.5"/><circle cx="6.7" cy="-2.2" r="5.5"/><circle cx="4.1" cy="5.7" r="5.5"/><circle cx="-4.1" cy="5.7" r="5.5"/><circle cx="-6.7" cy="-2.2" r="5.5"/></g><circle r="3.2" fill="#f5a06a"/></g>
+<path id="ht" d="M0 3C0-3-9-3-9 3C-9 8 0 12 0 15C0 12 9 8 9 3C9-3 0-3 0 3Z"/>
+<g id="cam"><rect x="3" y="8" width="28" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8l2-4h6l2 4" fill="none" stroke="currentColor" stroke-width="2"/></g>
+</defs></svg>
+<header class="hero"><div class="wrap">
+<div class="txt">
+<svg class="fl" viewBox="0 0 300 110" aria-hidden="true">
+<g fill="none" stroke="#9cbf8f" stroke-width="2" stroke-linecap="round"><path d="M150 100C140 80 110 62 70 58M150 100C160 80 190 62 230 58M150 100V48"/></g>
+<g fill="#b5d3a7"><ellipse cx="100" cy="66" rx="10" ry="4" transform="rotate(-25 100 66)"/><ellipse cx="200" cy="66" rx="10" ry="4" transform="rotate(25 200 66)"/><ellipse cx="140" cy="78" rx="9" ry="3.5" transform="rotate(-60 140 78)"/><ellipse cx="160" cy="78" rx="9" ry="3.5" transform="rotate(60 160 78)"/></g>
+<use href="#fw" x="150" y="40"/><use href="#fw2" x="70" y="56"/><use href="#fw2" x="230" y="56"/><use href="#fw" x="112" y="56" transform="translate(112 56) scale(.75) translate(-112 -56)"/><use href="#fw" x="188" y="56" transform="translate(188 56) scale(.75) translate(-188 -56)"/>
+<g fill="#f08a4b"><use href="#ht" x="40" y="26" transform="translate(40 26) scale(.7) translate(-40 -26)"/><use href="#ht" x="262" y="22" transform="translate(262 22) scale(.6) translate(-262 -22)"/></g>
+<g fill="#f7b98d"><use href="#ht" x="100" y="14" transform="translate(100 14) scale(.5) translate(-100 -14)"/><use href="#ht" x="205" y="10" transform="translate(205 10) scale(.55) translate(-205 -10)"/></g>
+</svg>
+<h1>Edwin <i>&amp;</i> Sabrina</h1>
+<p class="date">July 11, 2027</p>
+<p class="place">Sheraton Hsinchu · 新竹喜來登</p>
+<a class="btn" href="#rsvp">RSVP</a>
+<div class="count" id="count" aria-live="polite"></div>
+</div>
+<div class="ph arch slot" id="photo-main"><svg viewBox="0 0 34 34"><use href="#cam"/></svg><span class="cap">Your photo here</span></div>
+</div></header>
+
+<style>
+#details{background:var(--soft)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center}
+.det div{padding:10px}
+.det h3{font-size:26px}.det p{margin:.1em 0;color:var(--mute)}
+</style>
+<section id="details"><div class="wrap">
+<h2>The details</h2><p class="zh">婚禮資訊</p>
+<div class="det">
+<div><h3>When</h3><p>Sunday, July 11, 2027</p><p>Doors open at 11:00 AM</p></div>
+<div><h3>Where</h3><p>Sheraton Hsinchu Hotel</p><p><a href="https://www.google.com/maps/search/?api=1&query=Sheraton+Hsinchu+Hotel">View map</a></p></div>
+<div><h3>Attire</h3><p>Semi-formal</p><p>Breathable summer outfits</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0 auto;padding:0;max-width:520px}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tbd{text-align:center;color:var(--mute);margin:-20px 0 26px;font-size:15px}
+.tl time{font:500 24px "Cormorant Garamond",serif;color:var(--acc)}
+</style>
+<section id="schedule"><div class="wrap">
+<h2>The day of</h2><p class="zh">當天流程</p>
+<p class="tbd">Schedule TBD, times may change · 流程時間暫定</p>
+<ol class="tl">
+<li><time>11:00 AM</time><span>Doors open</span></li>
+<li><time>11:30 AM</time><span>Please be seated</span></li>
+<li><time>11:45 AM</time><span>Wedding ceremony (until 12:00 PM)</span></li>
+<li><time>12:00 PM</time><span>Banquet begins</span></li>
+<li><time>3:00 PM</time><span>Farewell</span></li>
+</ol>
+</div></section>
+
+<style>
+#travel{background:var(--soft)}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;text-align:center}
+.tr h3{font-size:24px}.tr p{margin:0;color:var(--mute)}
+.map{margin-top:44px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:440px;width:100%;background:var(--bg)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.mapcard{height:100%;display:grid;place-content:center;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.mapcard svg{width:44px;height:44px;color:var(--acc)}.mapcard b{font:500 26px "Cormorant Garamond",serif}.mapcard span{color:var(--mute);font-size:14px}
+.maplink{text-align:center;margin:14px 0 0}
+@media(max-width:600px){.map{aspect-ratio:4/3}}
+</style>
+<section id="travel"><div class="wrap">
+<h2>Travel</h2><p class="zh">交通住宿</p>
+<div class="tr">
+<div><h3>From Hsinchu HSR</h3><p>About 10 minutes by taxi to the hotel.</p></div>
+<div><h3>From TPE Airport</h3><p>About 50 minutes by taxi, or take the Airport MRT to Taoyuan HSR and ride one stop to Hsinchu.</p></div>
+<div><h3>Stay</h3><p>Rooms at the Sheraton. Room-block details coming soon.</p></div>
+</div>
+<div class="map" id="map"><a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><b>Sheraton Hsinchu Hotel</b><span>新竹喜來登大飯店 · Zhubei, Hsinchu</span></a></div>
+<p class="maplink"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener">Open in Google Maps · 開啟地圖</a></p>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal .ph{aspect-ratio:3/4;border-radius:16px}
+.gal .ph:nth-child(2){border-radius:999px 999px 16px 16px}
+</style>
+<section id="us"><div class="wrap">
+<h2>Us</h2><p class="zh">我們</p>
+<div class="gal">
+<div class="ph slot"><svg viewBox="0 0 34 34"><use href="#cam"/></svg><span class="cap">Photo 1</span></div>
+<div class="ph slot"><svg viewBox="0 0 34 34"><use href="#cam"/></svg><span class="cap">Photo 2</span></div>
+<div class="ph slot"><svg viewBox="0 0 34 34"><use href="#cam"/></svg><span class="cap">Photo 3</span></div>
+</div>
+</div></section>
+
+<style>
+#faqs{max-width:640px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:17px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mute)}
+.fz{display:block;font-family:"Noto Serif TC",serif;font-size:.92em;color:var(--mute)}
+</style>
+<section id="faq"><div class="wrap">
+<h2>FAQ</h2><p class="zh">常見問題</p>
+<div id="faqs"></div>
+</div></section>
+
+<style>
+#rsvp{background:var(--soft)}
+form{max-width:560px;margin:0 auto;display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:400 16px Jost,"Noto Serif TC",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.seg{display:flex;gap:10px}.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;min-height:48px;cursor:pointer;color:var(--ink);font-size:15px;background:var(--bg);text-align:center;padding:0 10px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px}
+.ifyes{display:grid;gap:14px}.ifyes[hidden]{display:none}
+.g{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.g .tags{display:flex;gap:18px;flex-wrap:wrap}
+.g .tags label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:32px;cursor:pointer}
+.g .tags input{width:20px;height:20px;min-height:0;accent-color:var(--acc);padding:0}
+.g span{font-size:13px;color:var(--mute)}
+#msg{text-align:center;min-height:1.4em;color:var(--ink)}
+.by{text-align:center;color:var(--mute);margin:-20px 0 30px}
+.ct{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:end}
+</style>
+<section id="rsvp"><div class="wrap">
+<h2>RSVP</h2><p class="zh">回覆出席</p>
+<p class="by">Kindly reply by April 30, 2027 · 請於 2027/4/30 前回覆</p>
+<form id="f" novalidate>
+<label>Your full name · 姓名<input id="name" autocomplete="name"></label>
+<div class="seg" role="radiogroup" aria-label="Attending">
+<label><input type="radio" name="att" value="Yes" checked>Joyfully accepts · 出席</label>
+<label><input type="radio" name="att" value="No">Regretfully declines · 無法出席</label>
+</div>
+<div class="ifyes" id="ifyes">
+<label>How many people, including you and children? · 出席人數（含小孩）<select id="n"></select></label>
+<div id="guests" class="ifyes"></div>
+</div>
+<div class="ct"><label>Best way to reach you · 聯絡方式<select id="ctype"><option>Email</option><option>LINE</option><option>Instagram</option></select></label><label><span id="clab">Email address</span><input id="contact" type="email" autocomplete="email"></label></div>
+<label>Any notes (allergies, etc.) · 備註<textarea id="note"></textarea></label>
+<button class="btn" id="go" type="submit">Send · 送出</button>
+<div id="msg" role="status"></div>
+</form>
+</div></section>
+
+<style>
+footer{text-align:center;padding:50px 0 60px;color:var(--mute)}
+footer p{margin:0;font:italic 500 26px "Cormorant Garamond",serif;color:var(--ink)}
+</style>
+<footer><p>With love, Edwin &amp; Sab</p></footer>
+
+<script>
+{
+// Google Form connection. Fill in the entry IDs from the pre-filled link.
+const FORM={
+  id:'1FAIpQLScUi0DXGSyRbGXdJnm8kn78pTy9r1wq-mjzhGtSk8HqPpq5UA',
+  name:'entry.152808496',      // Full name
+  att:'entry.1650912130',      // Attending (Yes / No)
+  n:'entry.401516666',         // Number of Guests (Including Children)
+  notes:'',     // Any Notes
+  guests:'entry.813919426',    // Guest names
+  contact:'entry.1851613049'    // Contact
+};
+const $=id=>document.getElementById(id);
+
+const faqs=[
+["Can I bring a plus-one?","可以攜伴嗎？","Please include everyone coming in your RSVP. If you're unsure, just ask us.","請在回覆中填寫所有同行人數，不確定的話歡迎直接問我們。"],
+["Are kids welcome?","可以帶小孩嗎？","Yes! Let us know how many in your RSVP.","當然可以！請在回覆中填寫小孩人數。"],
+["Gifts?","禮金／禮物","Your presence is the best gift. Red envelopes are welcome at the reception table.","您的到來就是最好的禮物。如需致贈紅包，可於收禮桌交給我們。"],
+["What's the weather like?","天氣如何？","Hot and humid, but everything is indoors and air-conditioned.","七月天氣炎熱潮濕，但婚宴全程在室內，有冷氣。"]
+];
+$('faqs').innerHTML=faqs.map(([q,qz,a,az])=>`<details><summary><span>${q}<small class="fz">${qz}</small></span></summary><p>${a}<br><span class="fz">${az}</span></p></details>`).join('');
+
+function tick(){const t=new Date(2027,6,11,12,0)-new Date();if(t<=0){$('count').textContent='Today is the day!';return}
+const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60;
+$('count').innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')}
+tick();const ti=setInterval(tick,30000);
+
+const CT={Email:['Email address','email','you@example.com'],LINE:['LINE ID','text','LINE ID'],Instagram:['Instagram handle','text','@yourhandle']};
+$('ctype').addEventListener('change',()=>{const [l,t,ph]=CT[$('ctype').value];$('clab').textContent=l;$('contact').type=t;$('contact').placeholder=ph;$('contact').autocomplete=t==='email'?'email':'off'});
+$('n').innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('');
+
+// Keep typed names when the count changes
+function drawGuests(){
+  const n=+$('n').value,box=$('guests'),old=[...box.querySelectorAll('.g')].map(g=>({v:g.querySelector('input[type=text]').value,veg:g.querySelector('.veg').checked,kid:g.querySelector('.kid').checked}));
+  box.innerHTML=Array.from({length:n},(_,i)=>`<div class="g"><label>${i?'Guest '+(i+1)+' name · 姓名':'Guest 1 (you) · 本人'}<input type="text" id="g${i}"></label><div class="tags"><label><input type="checkbox" class="veg">Vegetarian · 素食</label><label><input type="checkbox" class="kid">Child · 兒童</label></div></div>`).join('');
+  box.querySelectorAll('.g').forEach((g,i)=>{const o=old[i];if(!o)return;g.querySelector('input[type=text]').value=o.v;g.querySelector('.veg').checked=o.veg;g.querySelector('.kid').checked=o.kid});
+  syncFirst();
+}
+function syncFirst(){const g=$('g0');if(g&&!g.dataset.touched)g.value=$('name').value}
+$('n').addEventListener('change',drawGuests);
+$('name').addEventListener('input',syncFirst);
+$('guests').addEventListener('input',e=>{if(e.target.id==='g0')e.target.dataset.touched='1'});
+drawGuests();
+
+const yes=()=>document.querySelector('input[name=att]:checked').value==='Yes';
+document.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener('change',()=>{$('ifyes').hidden=!yes()}));
+
+const msg=(t,html)=>{if(html)$('msg').innerHTML=t;else $('msg').textContent=t};
+const ready=()=>['name','att','n','guests','contact'].every(k=>FORM[k]);
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim();
+  if(!name){msg('Please enter your name. · 請填寫姓名');$('name').focus();return}
+  let guests='',count=0;
+  if(yes()){
+    const gs=[...$('guests').querySelectorAll('.g')].map(g=>{const v=g.querySelector('input[type=text]').value.trim().replace(/[;()]/g,' ');const t=[g.querySelector('.kid').checked&&'child',g.querySelector('.veg').checked&&'veg'].filter(Boolean);return{v,t}});
+    const miss=gs.findIndex(x=>!x.v);
+    if(miss>=0){msg('Please fill in every guest name. · 請填寫所有出席者姓名');$('g'+miss).focus();return}
+    guests=gs.map(x=>x.v+(x.t.length?' ('+x.t.join(', ')+')':'')).join('; ');count=gs.length;
+  }
+  const data={[FORM.name]:name,[FORM.att]:yes()?'Yes':'No',[FORM.n]:String(count),[FORM.notes]:$('note').value.trim(),[FORM.guests]:guests,[FORM.contact]:$('contact').value.trim()?$('ctype').value+': '+$('contact').value.trim():''};
+  if(!ready()){msg('RSVP opens soon. · 回覆功能即將開放');return}
+  const body=new URLSearchParams();for(const[k,v]of Object.entries(data))if(k)body.append(k,v);
+  $('go').disabled=true;msg('Sending… · 送出中');
+  try{
+    await fetch('https://docs.google.com/forms/d/e/'+FORM.id+'/formResponse',{method:'POST',mode:'no-cors',body});
+    msg(yes()?'Thank you! We can’t wait to celebrate with you. · 感謝回覆，期待與您相見！':'Thank you for letting us know. We’ll miss you! · 感謝告知！');
+    $('f').reset();$('guests').innerHTML='';drawGuests();$('ifyes').hidden=false;
+  }catch(err){
+    body.append('usp','pp_url');
+    const url='https://docs.google.com/forms/d/e/'+FORM.id+'/viewform?'+body.toString();
+    msg('Almost done: <a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">tap here to submit on Google Forms</a> · 請點此完成送出',true);
+  }
+  $('go').disabled=false;
+});
+}
+
+// Photo slideshow: reads images.json (made by the build from the images folder)
+{
+const slots=[...document.querySelectorAll('.slot')];
+const cur=slots.map(()=>null);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+fetch('images.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{if(Array.isArray(list)&&list.length)start(list)}).catch(()=>{});
+function pick(list,i){
+  const used=new Set(cur);
+  let pool=list.filter(p=>!used.has(p));
+  if(!pool.length)pool=list.filter(p=>p!==cur[i]);
+  if(!pool.length)pool=list;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function show(list,i){
+  const src=pick(list,i);cur[i]=src;
+  const s=slots[i],img=new Image();
+  img.alt='Edwin and Sabrina';img.decoding='async';
+  img.onload=()=>{
+    s.classList.add('has');s.append(img);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.add('in')));
+    const old=[...s.querySelectorAll('img')].slice(0,-1);
+    setTimeout(()=>old.forEach(o=>o.remove()),1400);
+  };
+  img.src=src;
+}
+function start(list){
+  slots.forEach((_,i)=>show(list,i));
+  if(list.length<2)return;
+  const every=calm?12000:5000;
+  slots.forEach((_,i)=>setTimeout(()=>setInterval(()=>{if(!document.hidden)show(list,i)},every),every+i*1100));
+}
+}
+
+// Live Google Map on the real site; a simple card inside Claude's preview, which blocks it
+{
+const m=document.getElementById('map');
+const inClaude=/claude|anthropic/i.test(location.hostname)||[...(location.ancestorOrigins||[])].some(o=>/claude|anthropic/i.test(o));
+if(m&&!inClaude){
+  const f=document.createElement('iframe');
+  f.title='Map to Sheraton Hsinchu Hotel';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
+  f.src='https://www.google.com/maps?q=Sheraton+Hsinchu+Hotel,+Zhubei&hl=en&z=15&output=embed';
+  m.replaceChildren(f);
+}
+}
+</script>
+</body>
+</html>
