@@ -113,6 +113,8 @@ nav a:hover{color:var(--acc)}
 #travel{background:var(--soft)}
 .tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;text-align:center}
 .tr h3{font-size:24px}.tr p{margin:0;color:var(--mute)}
+.tr h3 [lang]{display:block;margin-top:.25em;font-size:16px;line-height:1.5}
+.tr p+p{margin-top:.5em}
 .map{margin-top:44px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:440px;width:100%;background:var(--bg)}
 .map iframe{width:100%;height:100%;border:0;display:block}
 .mapcard{height:100%;display:grid;place-content:center;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--soft)}
@@ -121,14 +123,26 @@ nav a:hover{color:var(--acc)}
 @media(max-width:600px){.map{aspect-ratio:4/3}}
 </style>
 <section id="travel"><div class="wrap">
-<h2>Travel</h2><p class="zh">交通住宿</p>
+<h2>Travel</h2><p class="zh" lang="zh-Hant">交通住宿</p>
 <div class="tr">
-<div><h3>From Hsinchu HSR</h3><p>About 10 minutes by taxi to the hotel.</p></div>
-<div><h3>From TPE Airport</h3><p>About 50 minutes by taxi, or take the Airport MRT to Taoyuan HSR and ride one stop to Hsinchu.</p></div>
-<div><h3>Stay</h3><p>Rooms at the Sheraton. Room-block details coming soon.</p></div>
+<div>
+<h3>From Hsinchu HSR <span lang="zh-Hant">從高鐵新竹站出發</span></h3>
+<p>About 10 minutes by taxi to the hotel.</p>
+<p lang="zh-Hant">搭計程車到飯店約需 10 分鐘。</p>
 </div>
-<div class="map" id="map"><a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><b>Sheraton Hsinchu Hotel</b><span>新竹喜來登大飯店 · Zhubei, Hsinchu</span></a></div>
-<p class="maplink"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener">Open in Google Maps · 開啟地圖</a></p>
+<div>
+<h3>From TPE Airport <span lang="zh-Hant">從桃園國際機場出發</span></h3>
+<p>Taxi ~50 min or MRT to Taoyuan,<br>then one HSR stop to Hsinchu.</p>
+<p lang="zh-Hant">搭計程車約50分鐘，或搭機捷<br>至高鐵桃園站，搭一站到新竹。</p>
+</div>
+<div>
+<h3>Stay <span lang="zh-Hant">住宿</span></h3>
+<p>For a discounted room rate at the Sheraton, please message Sabrina.</p>
+<p lang="zh-Hant">如需預訂新竹喜來登大飯店的客房，請私訊 Sabrina 詢問住宿優惠。</p>
+</div>
+</div>
+<div class="map" id="map"><a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><b>Sheraton Hsinchu Hotel</b><span><span lang="zh-Hant">新竹喜來登大飯店</span> · Zhubei, Hsinchu</span></a></div>
+<p class="maplink"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener">Open in Google Maps · <span lang="zh-Hant">開啟地圖</span></a></p>
 </div></section>
 
 <style>
@@ -321,7 +335,7 @@ const m=document.getElementById('map');
 const inClaude=/claude|anthropic/i.test(location.hostname)||[...(location.ancestorOrigins||[])].some(o=>/claude|anthropic/i.test(o));
 if(m&&!inClaude){
   const f=document.createElement('iframe');
-  f.title='Map to Sheraton Hsinchu Hotel';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
+  f.title='Map to Sheraton Hsinchu Hotel · 新竹喜來登大飯店地圖';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
   f.src='https://www.google.com/maps?q=Sheraton+Hsinchu+Hotel,+Zhubei&hl=en&z=15&output=embed';
   m.replaceChildren(f);
 }
