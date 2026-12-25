@@ -1,4 +1,4 @@
-// Builds the site into dist/: copies index.html, shrinks every photo in images/,
+// Builds the site into dist/: copies the HTML pages, shrinks every photo in images/,
 // and writes images.json so the page knows which photos to rotate through.
 import { readdir, mkdir, copyFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,6 +10,8 @@ const OK = /\.(jpe?g|png|webp)$/i;
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, 'images'), { recursive: true });
 await copyFile('index.html', path.join(OUT, 'index.html'));
+await mkdir(path.join(OUT, 'invite'), { recursive: true });
+await copyFile(path.join('invite', 'index.html'), path.join(OUT, 'invite', 'index.html'));
 
 let files = [];
 try { files = (await readdir('images')).filter(f => !f.startsWith('.')).sort(); } catch {}
