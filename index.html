@@ -268,10 +268,7 @@ const set=l=>{
   try{localStorage.setItem('lang',l)}catch(e){}
   langHooks.forEach(f=>f(l));
 };
-document.getElementById('langbtn').addEventListener('click',e=>{
-  const t=e.target.closest('span');
-  set(t?(t.classList.contains('l-zh')?'zh':'en'):(lang()==='en'?'zh':'en'));
-});
+document.getElementById('langbtn').addEventListener('click',()=>set(lang()==='en'?'zh':'en'));
 }
 
 {
