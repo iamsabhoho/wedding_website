@@ -115,6 +115,7 @@ nav a:hover{color:var(--acc)}
 .tr h3{font-size:24px}.tr p{margin:0;color:var(--mute)}
 .tr h3 [lang]{display:block;margin-top:.25em;font-size:16px;line-height:1.5}
 .tr p+p{margin-top:.5em}
+.parking{grid-column:1/-1;max-width:640px;margin:0 auto;padding:24px 0 0;border-top:1px solid var(--line)}
 .map{margin-top:44px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:440px;width:100%;background:var(--bg)}
 .map iframe{width:100%;height:100%;border:0;display:block}
 .mapcard{height:100%;display:grid;place-content:center;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--soft)}
@@ -139,6 +140,14 @@ nav a:hover{color:var(--acc)}
 <h3>Stay <span lang="zh-Hant">住宿</span></h3>
 <p>For a discounted room rate at the Sheraton, please message Sabrina.</p>
 <p lang="zh-Hant">如需預訂新竹喜來登大飯店的客房，請私訊 Sabrina 詢問住宿優惠。</p>
+</div>
+<div class="parking">
+<h3>Driving &amp; Parking <span lang="zh-Hant">開車與停車資訊</span></h3>
+<p>The car park entrance is at the corner of <strong>Ziqiang North Road and Section 1, Guangming 6th Road East</strong>. The height limit is 2 m.</p>
+<p lang="zh-Hant">飯店汽車停車場入口位於<strong>自強北路與光明六路東一段交叉口</strong>，限高 2 公尺。</p>
+<p>Parking is free during the wedding, subject to availability. Before leaving, ask hotel staff to validate your parking, then enter your license plate number at the payment machine.</p>
+<p lang="zh-Hant">婚宴期間可免費停車，車位有限。離場前請先洽飯店服務人員辦理停車折抵，再至繳費機輸入車牌號碼。</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=竹北市自強北路與光明六路東一段交叉口" target="_blank" rel="noopener">View parking entrance intersection · <span lang="zh-Hant">查看停車場入口路口</span></a></p>
 </div>
 </div>
 <div class="map" id="map"><a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hsinchu+Hotel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><b>Sheraton Hsinchu Hotel</b><span><span lang="zh-Hant">新竹喜來登大飯店</span> · Zhubei, Hsinchu</span></a></div>
@@ -207,6 +216,7 @@ textarea{min-height:84px;resize:vertical}
 </div>
 <div class="ct"><label>Best way to reach you · 聯絡方式<select id="ctype"><option>Email</option><option>LINE</option><option>Instagram</option></select></label><label><span id="clab">Email address</span><input id="contact" type="email" autocomplete="email"></label></div>
 <label>Any notes (allergies, etc.) · 備註<textarea id="note"></textarea></label>
+<label><span>Well wishes (optional) · <span lang="zh-Hant">祝福的話（選填）</span></span><textarea id="wishes" name="wishes"></textarea></label>
 <button class="btn" id="go" type="submit">Send · 送出</button>
 <div id="msg" role="status"></div>
 </form>
@@ -226,7 +236,7 @@ const FORM={
   name:'entry.152808496',      // Full name
   att:'entry.1650912130',      // Attending (Yes / No)
   n:'entry.401516666',         // Number of Guests (Including Children)
-  notes:'',     // Any Notes
+  notes:'entry.1588600471',    // Any Notes
   guests:'entry.813919426',    // Guest names
   contact:'entry.1851613049'    // Contact
 };
@@ -279,7 +289,10 @@ $('f').addEventListener('submit',async e=>{
     if(miss>=0){msg('Please fill in every guest name. · 請填寫所有出席者姓名');$('g'+miss).focus();return}
     guests=gs.map(x=>x.v+(x.t.length?' ('+x.t.join(', ')+')':'')).join('; ');count=gs.length;
   }
-  const data={[FORM.name]:name,[FORM.att]:yes()?'Yes':'No',[FORM.n]:String(count),[FORM.notes]:$('note').value.trim(),[FORM.guests]:guests,[FORM.contact]:$('contact').value.trim()?$('ctype').value+': '+$('contact').value.trim():''};
+  const notes=$('note').value.trim();
+  const wishes=$('wishes').value.trim();
+  const message=[notes,wishes&&`祝福的話 / Well wishes: ${wishes}`].filter(Boolean).join(' | ');
+  const data={[FORM.name]:name,[FORM.att]:yes()?'Yes':'No',[FORM.n]:String(count),[FORM.notes]:message,[FORM.guests]:guests,[FORM.contact]:$('contact').value.trim()?$('ctype').value+': '+$('contact').value.trim():''};
   if(!ready()){msg('RSVP opens soon. · 回覆功能即將開放');return}
   const body=new URLSearchParams();for(const[k,v]of Object.entries(data))if(k)body.append(k,v);
   $('go').disabled=true;msg('Sending… · 送出中');
