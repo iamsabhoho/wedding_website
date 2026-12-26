@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="#ffeedf"/>
+<g transform="translate(32 32) scale(.72) translate(-32 -32)">
+<g transform="translate(32 32) scale(.9) translate(-32 -32)">
+<path d="M32 61V31" stroke="#5f9b53" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M31 38C17 40 6 31 5 17C19 16 30 24 31 38Z" fill="#94c57e"/>
+<path d="M33 32C34 17 45 5 60 4C61 19 50 31 33 32Z" fill="#5f9f50"/>
+</g>
+</g>
+</svg>

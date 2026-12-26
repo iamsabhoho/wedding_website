@@ -10,6 +10,9 @@ const OK = /\.(jpe?g|png|webp)$/i;
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, 'images'), { recursive: true });
 await copyFile('index.html', path.join(OUT, 'index.html'));
+await mkdir(path.join(OUT, 'icons'), { recursive: true });
+for (const f of await readdir('icons')) await copyFile(path.join('icons', f), path.join(OUT, 'icons', f));
+await copyFile(path.join('icons', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
 await mkdir(path.join(OUT, 'invite'), { recursive: true });
 await copyFile(path.join('invite', 'index.html'), path.join(OUT, 'invite', 'index.html'));
 
